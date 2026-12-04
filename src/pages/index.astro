@@ -3,18 +3,24 @@ import '../styles/global.css';
 import ContactForm from '../components/ContactForm.astro';
 import NavLinks from '../components/NavLinks.astro';
 import {
+  campo,
   contact,
-  gallery,
   hero,
   lead,
   mission,
-  recent,
   references,
   sectors,
   services,
   site,
   values,
+  workSteps,
 } from '../data/content';
+import { withBase } from '../lib/with-base';
+
+const serviceOrder = [
+  ...services.filter((service) => service.featured),
+  ...services.filter((service) => !service.featured),
+];
 ---
 
 <!doctype html>
@@ -25,8 +31,8 @@ import {
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <meta name="theme-color" content="#063783" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/images/logo-ciap.jpg" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase('/images/logo-ciap.jpg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,7 +45,7 @@ import {
     <header class="header">
       <div class="wrap header-bar">
         <a class="logo" href="#contenido" aria-label="CIAP, inicio">
-          <img src="/images/logo-ciap.jpg" width="852" height="349" alt="CIAP. Consultora Integral Asociada Patagónica." />
+          <img src={withBase('/images/logo-ciap-wordmark.jpg')} width="816" height="266" alt="CIAP" />
         </a>
         <nav class="nav-desktop" aria-label="Secciones">
           <NavLinks />
@@ -57,10 +63,10 @@ import {
       <section class="hero" aria-labelledby="hero-titulo">
         <img
           class="hero-photo"
-          src="/images/hero-campos.jpg"
-          width="2000"
-          height="1500"
-          alt="Tres técnicos en un campo patagónico, junto a un arroyo y con la cordillera al fondo."
+          src={withBase('/images/incendio-cisterna.jpg')}
+          width="1796"
+          height="2504"
+          alt="Brigadistas con casco amarillo caminan hacia una cisterna en llamas durante una práctica de incendio."
           fetchpriority="high"
           decoding="async"
         />
@@ -99,15 +105,24 @@ import {
           </div>
           <div class="service-grid">
             {
-              services.map((service) => (
-                <article class="service-card">
+              serviceOrder.map((service) => (
+                <article class:list={['service-card', { 'is-featured': service.featured }]}>
                   <h3>{service.title}</h3>
                   <p>{service.summary}</p>
-                  <ol>
-                    {service.items.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ol>
+                  {service.featured && (
+                    <ul>
+                      {service.items.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <a
+                    class="service-link"
+                    href={`${withBase('/')}?servicio=${encodeURIComponent(service.title)}#contacto`}
+                    data-servicio={service.title}
+                  >
+                    Consultar este servicio
+                  </a>
                 </article>
               ))
             }
@@ -115,11 +130,30 @@ import {
         </div>
       </section>
 
-      <section class="section" id="oficio" aria-labelledby="oficio-titulo">
-        <div class="wrap oficio-grid">
+      <section class="section steps-section" aria-labelledby="trabajo-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Asesoramiento</p>
+            <h2 id="trabajo-titulo">Cómo se trabaja.</h2>
+          </div>
+          <ol class="steps">
+            {
+              workSteps.map((step) => (
+                <li>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="quienes-somos" aria-labelledby="quienes-titulo">
+        <div class="wrap about-grid">
           <div>
-            <p class="eyebrow">Oficio</p>
-            <h2 id="oficio-titulo">Minimizar el riesgo y sostener la mejora.</h2>
+            <p class="eyebrow">Quiénes somos</p>
+            <h2 id="quienes-titulo">Minimizar el riesgo y sostener la mejora.</h2>
             <p class="pull">Generamos valor para los clientes y para la comunidad.</p>
             <p>{mission}</p>
             <ul class="values">
@@ -127,13 +161,24 @@ import {
             </ul>
           </div>
           <aside class="profile">
-            <p class="eyebrow">Dirección técnica</p>
-            <h3>{lead.name}</h3>
-            <p>{lead.role}</p>
-            <p>{lead.summary}</p>
-            <ul>
-              {lead.credentials.map((item) => <li>{item}</li>)}
-            </ul>
+            <img
+              class="profile-photo"
+              src={lead.photo}
+              width={lead.photoWidth}
+              height={lead.photoHeight}
+              alt=""
+            />
+            <div class="profile-kicker">
+              <p class="eyebrow">Dirección técnica</p>
+              <p class="profile-role">{lead.role}</p>
+            </div>
+            <div class="profile-body">
+              <h3>{lead.name}</h3>
+              <p>{lead.summary}</p>
+              <ul class="credentials">
+                {lead.credentials.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
           </aside>
         </div>
         <div class="wrap refs">
@@ -149,13 +194,14 @@ import {
           <div class="section-head">
             <p class="eyebrow">Campo</p>
             <h2 id="campo-titulo">El trabajo se ve en la planta, no en el discurso.</h2>
-            <p>Una selección del archivo: incendios, obra, muelles y capacitación. Cada epígrafe sale del material original.</p>
+            <p>De las prácticas más antiguas al trabajo reciente en obra, planta y capacitación.</p>
           </div>
-          <ul class="gallery">
+          <ul class="shots shots-campo">
             {
-              gallery.map((photo, index) => (
-                <li class={index === 0 ? 'gallery-lead' : undefined}>
+              campo.map((photo) => (
+                <li>
                   <figure>
+                    <figcaption>{photo.caption}</figcaption>
                     <img
                       src={photo.src}
                       width={photo.width}
@@ -164,32 +210,11 @@ import {
                       loading="lazy"
                       decoding="async"
                     />
-                    <figcaption>{photo.caption}</figcaption>
                   </figure>
                 </li>
               ))
             }
           </ul>
-          <div class="recent">
-            <h3>Trabajo reciente</h3>
-            <div class="recent-grid">
-              {
-                recent.map((photo) => (
-                  <figure>
-                    <img
-                      src={photo.src}
-                      width={photo.width}
-                      height={photo.height}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption>{photo.caption}</figcaption>
-                  </figure>
-                ))
-              }
-            </div>
-          </div>
         </div>
       </section>
 

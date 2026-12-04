@@ -31,13 +31,51 @@ import { contact } from '../data/content';
   const error = document.querySelector('#consulta-error');
   const status = document.querySelector('#consulta-estado');
 
+  const messageFor = (servicio) => `Consulta sobre ${servicio}. `;
+
   if (form instanceof HTMLFormElement && error instanceof HTMLElement && status instanceof HTMLElement) {
+    const mensaje = form.elements.namedItem('mensaje');
     const fields = [
       ['nombre', 'Escribí tu nombre.'],
       ['empresa', 'Escribí la empresa.'],
       ['telefono', 'Escribí un teléfono de contacto.'],
       ['mensaje', 'Contanos en unas palabras qué necesitás.'],
     ];
+
+    const prefill = (servicio) => {
+      if (!(mensaje instanceof HTMLTextAreaElement) || !servicio) {
+        return;
+      }
+      mensaje.value = messageFor(servicio);
+    };
+
+    const initial = new URLSearchParams(window.location.search).get('servicio');
+    if (initial) {
+      prefill(initial);
+    }
+
+    document.querySelectorAll('a[data-servicio]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (!(link instanceof HTMLAnchorElement)) {
+          return;
+        }
+        const servicio = link.getAttribute('data-servicio');
+        if (!servicio) {
+          return;
+        }
+        event.preventDefault();
+        const url = new URL(window.location.href);
+        url.searchParams.set('servicio', servicio);
+        url.hash = 'contacto';
+        history.pushState(null, '', `${url.pathname}?${url.searchParams.toString()}#contacto`);
+        prefill(servicio);
+        const contacto = document.querySelector('#contacto');
+        if (contacto instanceof HTMLElement) {
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          contacto.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
