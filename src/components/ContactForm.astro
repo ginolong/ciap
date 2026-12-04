@@ -1,0 +1,66 @@
+---
+import { contact } from '../data/content';
+---
+
+<form id="consulta" class="form" novalidate>
+  <div class="form-row">
+    <label class="field">
+      <span>Nombre</span>
+      <input name="nombre" type="text" autocomplete="name" required minlength="2" />
+    </label>
+    <label class="field">
+      <span>Empresa</span>
+      <input name="empresa" type="text" autocomplete="organization" required minlength="2" />
+    </label>
+  </div>
+  <label class="field">
+    <span>Teléfono</span>
+    <input name="telefono" type="tel" autocomplete="tel" required minlength="6" />
+  </label>
+  <label class="field">
+    <span>Mensaje</span>
+    <textarea name="mensaje" required minlength="10" rows="5"></textarea>
+  </label>
+  <p id="consulta-error" class="form-error" role="alert" hidden></p>
+  <button class="btn" type="submit">Enviar consulta</button>
+  <p id="consulta-estado" class="form-status" role="status" hidden></p>
+</form>
+
+<script define:vars={{ email: contact.email, phone: contact.phoneDisplay }}>
+  const form = document.querySelector('#consulta');
+  const error = document.querySelector('#consulta-error');
+  const status = document.querySelector('#consulta-estado');
+
+  if (form instanceof HTMLFormElement && error instanceof HTMLElement && status instanceof HTMLElement) {
+    const fields = [
+      ['nombre', 'Escribí tu nombre.'],
+      ['empresa', 'Escribí la empresa.'],
+      ['telefono', 'Escribí un teléfono de contacto.'],
+      ['mensaje', 'Contanos en unas palabras qué necesitás.'],
+    ];
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.hidden = true;
+      const missing = fields.filter(([name]) => {
+        const field = form.elements.namedItem(name);
+        return !(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || !field.validity.valid;
+      });
+
+      if (missing.length > 0) {
+        error.hidden = false;
+        error.textContent = missing.map(([, message]) => message).join(' ');
+        const first = form.elements.namedItem(missing[0][0]);
+        if (first instanceof HTMLElement) {
+          first.focus();
+        }
+        return;
+      }
+
+      error.hidden = true;
+      form.reset();
+      status.hidden = false;
+      status.textContent = `Todavía no enviamos consultas desde la web. Escribinos a ${email} o por WhatsApp al ${phone}.`;
+    });
+  }
+</script>

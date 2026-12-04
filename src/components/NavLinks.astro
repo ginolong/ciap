@@ -1,0 +1,10 @@
+---
+import { nav } from '../data/content';
+---
+
+{
+  nav.map((item) => (
+    <a href={item.href}>{item.label}</a>
+  ))
+}
+<a class="btn header-cta" href="#contacto">Pedir asesoramiento</a>

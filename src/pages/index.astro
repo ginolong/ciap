@@ -1,0 +1,235 @@
+---
+import '../styles/global.css';
+import ContactForm from '../components/ContactForm.astro';
+import NavLinks from '../components/NavLinks.astro';
+import {
+  contact,
+  gallery,
+  hero,
+  lead,
+  mission,
+  recent,
+  references,
+  sectors,
+  services,
+  site,
+  values,
+} from '../data/content';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#063783" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/logo-ciap.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="header">
+      <div class="wrap header-bar">
+        <a class="logo" href="#contenido" aria-label="CIAP, inicio">
+          <img src="/images/logo-ciap.jpg" width="852" height="349" alt="CIAP. Consultora Integral Asociada Patagónica." />
+        </a>
+        <nav class="nav-desktop" aria-label="Secciones">
+          <NavLinks />
+        </nav>
+        <details class="nav-mobile">
+          <summary class="nav-toggle">Menú</summary>
+          <nav class="nav-panel" aria-label="Secciones">
+            <NavLinks />
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" aria-labelledby="hero-titulo">
+        <img
+          class="hero-photo"
+          src="/images/hero-campos.jpg"
+          width="2000"
+          height="1500"
+          alt="Tres técnicos en un campo patagónico, junto a un arroyo y con la cordillera al fondo."
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="wrap hero-copy">
+          <p class="eyebrow">CIAP · Neuquén</p>
+          <h1 id="hero-titulo">{hero.title}</h1>
+          <p class="hero-lead">{hero.lead}</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contacto">Pedir asesoramiento</a>
+            <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+          </div>
+          <ul class="facts">
+            {hero.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="sectors" aria-label="Sectores">
+        <div class="wrap">
+          <ul>
+            {sectors.map((sector) => <li>{sector}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="section services" id="servicios" aria-labelledby="servicios-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Servicios</p>
+            <h2 id="servicios-titulo">Seis líneas. El alcance se arma con la operación.</h2>
+            <p>
+              No hace falta contratar el catálogo entero. Cada trabajo parte de lo que la planta, la obra o el
+              yacimiento necesitan cumplir.
+            </p>
+          </div>
+          <div class="service-grid">
+            {
+              services.map((service) => (
+                <article class="service-card">
+                  <h3>{service.title}</h3>
+                  <p>{service.summary}</p>
+                  <ol>
+                    {service.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ol>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="oficio" aria-labelledby="oficio-titulo">
+        <div class="wrap oficio-grid">
+          <div>
+            <p class="eyebrow">Oficio</p>
+            <h2 id="oficio-titulo">Minimizar el riesgo y sostener la mejora.</h2>
+            <p class="pull">Generamos valor para los clientes y para la comunidad.</p>
+            <p>{mission}</p>
+            <ul class="values">
+              {values.map((value) => <li>{value}</li>)}
+            </ul>
+          </div>
+          <aside class="profile">
+            <p class="eyebrow">Dirección técnica</p>
+            <h3>{lead.name}</h3>
+            <p>{lead.role}</p>
+            <p>{lead.summary}</p>
+            <ul>
+              {lead.credentials.map((item) => <li>{item}</li>)}
+            </ul>
+          </aside>
+        </div>
+        <div class="wrap refs">
+          <p>Algunas referencias de trabajo</p>
+          <ul>
+            {references.map((name) => <li>{name}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="section campo" id="campo" aria-labelledby="campo-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Campo</p>
+            <h2 id="campo-titulo">El trabajo se ve en la planta, no en el discurso.</h2>
+            <p>Una selección del archivo: incendios, obra, muelles y capacitación. Cada epígrafe sale del material original.</p>
+          </div>
+          <ul class="gallery">
+            {
+              gallery.map((photo, index) => (
+                <li class={index === 0 ? 'gallery-lead' : undefined}>
+                  <figure>
+                    <img
+                      src={photo.src}
+                      width={photo.width}
+                      height={photo.height}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="recent">
+            <h3>Trabajo reciente</h3>
+            <div class="recent-grid">
+              {
+                recent.map((photo) => (
+                  <figure>
+                    <img
+                      src={photo.src}
+                      width={photo.width}
+                      height={photo.height}
+                      alt={photo.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contacto" aria-labelledby="contacto-titulo">
+        <div class="wrap contact-grid">
+          <div>
+            <p class="eyebrow">Contacto</p>
+            <h2 id="contacto-titulo">Contanos qué necesitás resolver.</h2>
+            <p>
+              Profesionales neuquinos para una consulta puntual o un acompañamiento más largo. Respondemos por correo
+              o WhatsApp.
+            </p>
+            <div class="contact-links">
+              <a class="phone" href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a class="btn" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+            </div>
+          </div>
+          <ContactForm />
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-bar">
+        <p><strong>{site.name}</strong> · {site.legalName}</p>
+        <p>Neuquén · Río Negro · La Pampa</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const panelLinks = document.querySelectorAll('.nav-panel a');
+  panelLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const details = link.closest('details');
+      if (details && window.matchMedia('(max-width: 900px)').matches) {
+        details.open = false;
+      }
+    });
+  });
+</script>
