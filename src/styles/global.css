@@ -128,6 +128,65 @@ h2 {
   color: var(--white);
 }
 
+.btn-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      to top right,
+      var(--navy) 0%,
+      color-mix(in srgb, var(--navy) 62%, var(--cyan)) 100%
+    ) padding-box,
+    linear-gradient(90deg, var(--navy) 0%, var(--cyan) 42%, var(--green) 72%, var(--orange) 100%) border-box;
+  color: var(--white);
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(6, 24, 58, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    to top right,
+    var(--navy) 0%,
+    color-mix(in srgb, var(--navy) 48%, var(--cyan)) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.btn-cta:hover,
+.btn-cta:focus-visible {
+  color: var(--white);
+}
+
+.btn-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(6, 55, 131, 0.18);
+}
+
+.btn-cta:hover::before {
+  opacity: 1;
+}
+
 .eyebrow {
   margin-bottom: 0.7rem;
   color: var(--navy);
@@ -181,15 +240,15 @@ h2 {
   display: none;
 }
 
-.nav-desktop a:not(.btn),
-.nav-panel a:not(.btn) {
+.nav-desktop a:not(.btn):not(.btn-cta),
+.nav-panel a:not(.btn):not(.btn-cta) {
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
 }
 
-.nav-desktop a:not(.btn):hover,
-.nav-panel a:not(.btn):hover {
+.nav-desktop a:not(.btn):not(.btn-cta):hover,
+.nav-panel a:not(.btn):not(.btn-cta):hover {
   color: var(--navy);
 }
 
@@ -615,11 +674,11 @@ h2 {
 }
 
 .shots-campo li:nth-child(-n + 3) img {
-  height: 8.25rem;
+  height: 11.5rem;
 }
 
 .shots-campo li:nth-child(n + 4) img {
-  height: 11.5rem;
+  height: 8.25rem;
 }
 
 .contact-grid {
@@ -817,9 +876,12 @@ section[id] {
     grid-column: auto;
   }
 
-  .shots-campo li:nth-child(-n + 3) img,
-  .shots-campo li:nth-child(n + 4) img {
-    height: 11.5rem;
+  .shots-campo li:nth-child(-n + 2) img {
+    height: 12rem;
+  }
+
+  .shots-campo li:nth-child(n + 3) img {
+    height: 9rem;
   }
 
 }
@@ -840,6 +902,14 @@ section[id] {
   .values,
   .shots-campo {
     grid-template-columns: 1fr;
+  }
+
+  .shots-campo li:nth-child(-n + 3) img {
+    height: 12.5rem;
+  }
+
+  .shots-campo li:nth-child(n + 4) img {
+    height: 8.5rem;
   }
 
   .sectors ul {
